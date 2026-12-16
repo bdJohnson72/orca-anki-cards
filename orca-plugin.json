@@ -1,0 +1,31 @@
+{
+  "manifestVersion": 2,
+  "id": "anki-cards",
+  "name": "Anki Review",
+  "version": "1.0.0",
+  "license": "MIT",
+  "repository": "https://github.com/bdJohnson72/orca-anki-cards",
+  "homepage": "https://github.com/bdJohnson72/orca-anki-cards",
+  "description": "Review your Anki cards from Orca's right sidebar: pick a deck, see what is due, show the answer, rate it Again / Hard / Good / Easy, and Anki's own scheduler records it. Needs Anki running with the AnkiConnect add-on. Math, images and audio show in the panel. No adding or editing cards.",
+  "engines": {
+    "orca": ">=1.4.247"
+  },
+  "execution": "trusted-worker",
+  "pluginApi": 1,
+  "main": "src/worker.ts",
+  "contributes": {
+    "panels": [
+      {
+        "id": "anki-cards",
+        "title": "Anki Review",
+        "icon": "book",
+        "entry": "panel/index.html"
+      }
+    ]
+  },
+  "capabilities": [
+    {
+      "kind": "storage:own"
+    }
+  ]
+}

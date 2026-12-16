@@ -1,0 +1,71 @@
+/* Colours come from Orca's frame variables, so the panel follows the theme (light or dark).
+   Nothing is smaller than 13px; text is the theme's foreground, never a dimmed tint. The fallbacks
+   only matter outside Orca (a headless render). */
+:root {
+  --fg: var(--orca-foreground, #1b1b1f);
+  --bg: var(--orca-background, #ffffff);
+  --card: var(--orca-card, #f4f4f6);
+  --card-fg: var(--orca-card-foreground, var(--fg));
+  --border: var(--orca-border, #8a8a94);
+  --primary: var(--orca-primary, #1f4fd8);
+  --primary-fg: var(--orca-primary-foreground, #ffffff);
+  --danger: var(--orca-destructive, #c62828);
+  --accent: var(--orca-accent, #e3e8ff);
+  --accent-fg: var(--orca-accent-foreground, var(--fg));
+  --ring: var(--orca-ring, var(--primary));
+  --radius: var(--orca-radius, 8px);
+  --font: var(--orca-font-sans, system-ui, -apple-system, 'Segoe UI', sans-serif);
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--font); font-size: 14px; line-height: 1.5; }
+body { padding: 10px; }
+main { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.row.spread { justify-content: space-between; }
+label { font-size: 13px; font-weight: 600; }
+select, button { font: inherit; font-size: 14px; color: var(--fg); }
+select { min-height: 36px; max-width: 100%; flex: 1 1 10rem; padding: 4px 8px; background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); }
+button { min-height: 36px; padding: 6px 12px; background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); cursor: pointer; }
+button:hover:not(:disabled) { background: var(--accent); color: var(--accent-fg); }
+button:disabled { cursor: not-allowed; opacity: 0.6; }
+button.primary { background: var(--primary); color: var(--primary-fg); border-color: var(--primary); font-weight: 600; min-height: 44px; width: 100%; }
+button.primary:hover:not(:disabled) { background: var(--primary); color: var(--primary-fg); filter: brightness(1.1); }
+:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.counts { font-weight: 600; font-variant-numeric: tabular-nums; }
+.progress { height: 8px; width: 100%; background: var(--card); border: 1px solid var(--border); border-radius: 999px; overflow: hidden; }
+.progress > span { display: block; height: 100%; background: var(--primary); }
+.card { background: var(--card); color: var(--card-fg); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; font-size: 21px; line-height: 1.6; overflow-wrap: anywhere; min-height: 5rem; }
+.card .divider { border: 0; border-top: 1px solid var(--border); margin: 12px 0; }
+.card img { max-width: 100%; max-height: 40vh; height: auto; }
+.card .cloze { font-weight: 700; background: var(--accent); color: var(--accent-fg); padding: 0 4px; border-radius: 4px; }
+.card .cloze-inactive { font-weight: 400; }
+.card table { border-collapse: collapse; max-width: 100%; }
+.card td, .card th { border: 1px solid var(--border); padding: 2px 6px; }
+.card pre, .card code { font-family: var(--orca-font-mono, ui-monospace, Menlo, monospace); font-size: 14px; white-space: pre-wrap; }
+.card .audio { min-height: 32px; padding: 2px 10px; }
+.meta { font-size: 13px; }
+.rate { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+@media (max-width: 420px) { .rate { grid-template-columns: repeat(2, 1fr); } }
+.rate button { display: flex; flex-direction: column; align-items: center; gap: 0; min-height: 56px; padding: 6px 8px; border-width: 2px; }
+.rate button .label { font-weight: 700; }
+.rate button .interval, .rate button .key { font-size: 13px; }
+.rate button.again { border-color: var(--danger); }
+.rate button.good { border-color: var(--primary); }
+.callout { border: 1px solid var(--border); border-left-width: 4px; border-radius: var(--radius); padding: 10px 12px; background: var(--card); color: var(--card-fg); }
+.callout.warn { border-left-color: var(--danger); }
+.callout h2 { margin: 0 0 4px; font-size: 15px; }
+.callout p { margin: 4px 0; }
+.summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(5rem, 1fr)); gap: 6px; margin: 8px 0; }
+.summary div { border: 1px solid var(--border); border-radius: var(--radius); padding: 6px; text-align: center; font-size: 13px; }
+.summary b { display: block; font-size: 18px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Math (KaTeX, shipped in vendor/katex). Display formulas scroll sideways on a narrow panel instead of
+   widening it; a formula KaTeX refuses stays as readable source text. */
+.card .katex { overflow-wrap: normal; font-size: 1.15em; }
+.card .math[data-math="display"] .katex { font-size: 1.45em; }
+.card .math[data-math="display"] { display: block; max-width: 100%; margin: 14px 0; overflow-x: auto; overflow-y: hidden; }
+.card .math[data-math="display"] .katex-display { margin: 0; }
+.card .math-error { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 14px; background: var(--accent); color: var(--accent-fg); padding: 0 4px; border-radius: 4px; overflow-wrap: anywhere; }
+.card .math-error[data-math="display"] { padding: 6px 8px; }
+.card .latex-source { display: block; margin: 8px 0; padding: 8px 10px; white-space: pre-wrap; overflow-wrap: anywhere; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 14px; border: 1px dashed var(--border); border-radius: var(--radius); }
