@@ -4,7 +4,11 @@ Review your Anki cards without leaving Orca. The panel sits in Orca's right side
 
 It only reviews. It does **not** add, edit, suspend or delete cards.
 
-![Anki Review panel: a Physics deck with 2 new and 11 review cards due, a card showing its question and answer with typeset math, and the Again / Hard / Good / Easy buttons](assets/review.png)
+![Anki Review in Orca: a due card with a typeset formula, the revealed answer with Again, Hard, Good and Easy buttons, and the next card](assets/cover.png)
+
+| Pick a deck, see what's due | Show the answer, rate it | On to the next card |
+| --- | --- | --- |
+| ![The panel with the deck picker on a demo deck, 6 new cards due, and a question with a typeset formula](assets/screenshot-due-card.png) | ![The answer shown under the question, with Again, Hard, Good and Easy buttons and keys 1 to 4](assets/screenshot-answer.png) | ![After two answers: 4 new and 1 learning card due, and the next question](assets/screenshot-next-card.png) |
 
 ## What you need
 

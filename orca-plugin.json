@@ -2,10 +2,32 @@
   "manifestVersion": 2,
   "id": "anki-cards",
   "name": "Anki Review",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "license": "MIT",
   "repository": "https://github.com/bdJohnson72/orca-anki-cards",
   "homepage": "https://github.com/bdJohnson72/orca-anki-cards",
+  "icon": "assets/icon.png",
+  "cover": {
+    "path": "assets/cover.png",
+    "alt": "Anki Review in Orca on a demo deck: a due card with a typeset formula, its answer with Again, Hard, Good and Easy, and the next card."
+  },
+  "screenshots": [
+    {
+      "path": "assets/screenshot-due-card.png",
+      "alt": "The Anki Review panel with the deck picker set to a demo deck, 6 new cards due, and a physics question with a typeset kinetic energy formula.",
+      "caption": "Pick a deck and see what's due"
+    },
+    {
+      "path": "assets/screenshot-answer.png",
+      "alt": "The same card with its answer shown under the question and the Again, Hard, Good and Easy buttons with their next intervals and keys 1 to 4.",
+      "caption": "Show the answer and rate it"
+    },
+    {
+      "path": "assets/screenshot-next-card.png",
+      "alt": "The panel after two answers: 4 new and 1 learning card due, showing the next question.",
+      "caption": "On to the next card"
+    }
+  ],
   "description": "Review your Anki cards from Orca's right sidebar: pick a deck, see what is due, show the answer, rate it Again / Hard / Good / Easy, and Anki's own scheduler records it. Needs Anki running with the AnkiConnect add-on. Math, images and audio show in the panel. No adding or editing cards.",
   "engines": {
     "orca": ">=1.4.247"
