@@ -1,0 +1,21 @@
+name: Tell me what you think
+description: Three short questions about using Anki Review. Only one is required.
+title: "Feedback: "
+body:
+  - type: markdown
+    attributes:
+      value: Thank you for trying Anki Review. This is a public page, so leave out anything private.
+  - type: textarea
+    id: use
+    attributes:
+      label: What do you use Anki Review for?
+    validations:
+      required: true
+  - type: textarea
+    id: helped
+    attributes:
+      label: What helped?
+  - type: textarea
+    id: in-the-way
+    attributes:
+      label: What got in the way?

@@ -34,6 +34,10 @@ Orca lists the access below and prints the same command with `--approve <fingerp
 
 That is the complete list: no terminal, workspace, agent or secret access. The worker sends AnkiConnect only read actions plus `answerCards` (your rating) and `guiUndo` (when you press Undo).
 
+## Tell me what you think
+
+**[Tell me what you think](https://github.com/bdJohnson72/orca-anki-cards/issues/new?template=feedback.yml)**: three short questions, one of them required. You need a GitHub account, and the answer is public.
+
 ## Using it
 
 - **Deck picker**: every deck in your collection. The last one you used is remembered.
