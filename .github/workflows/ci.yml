@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  push:
+    branches: ['**']
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      # Orca's own release, checked against the sha256 below. Change the version and the hash together.
+      # The .deb, not the smaller server tarball: only the .deb has the plugin test kit and typings.
+      ORCA_VERSION: 1.4.316
+      ORCA_SHA256: b3310faab4575b7ac614e988975d6dd43f7a8d10a6ddec97e79df89ec73576f4
+      TYPESCRIPT_VERSION: 5.9.3
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          package-manager-cache: false
+      - name: Install the Orca CLI (unpacked, not installed)
+        run: |
+          deb="$RUNNER_TEMP/orca.deb"
+          curl -fsSL --retry 3 -o "$deb" \
+            "https://github.com/stablyai/orca/releases/download/v${ORCA_VERSION}/orca-ide_${ORCA_VERSION}_amd64.deb"
+          echo "${ORCA_SHA256}  ${deb}" | sha256sum --check
+          dpkg-deb -x "$deb" "$RUNNER_TEMP/orca"
+          mkdir -p "$RUNNER_TEMP/bin"
+          ln -s "$RUNNER_TEMP/orca/opt/Orca/resources/bin/orca-ide" "$RUNNER_TEMP/bin/orca"
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+      - name: Install TypeScript
+        run: npm install --global --ignore-scripts "typescript@${TYPESCRIPT_VERSION}"
+      - name: Checks
+        run: tools/ci.sh

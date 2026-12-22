@@ -51,7 +51,7 @@ export type FakeAnki = {
 const SOUND = /\[sound:([^\]]+)\]/g
 const ISO = (n: string) => `\u2068${n}\u2069`
 
-export async function startFakeAnki(options: { decks?: string[] } = {}): Promise<FakeAnki> {
+export async function startFakeAnki(options: { decks?: string[]; closeAfterMs?: number } = {}): Promise<FakeAnki> {
   let nextId = 1_700_000_000_000
   let revSeq = 0
   const undo: { card: FakeCard; revId: number }[] = []
@@ -267,16 +267,19 @@ export async function startFakeAnki(options: { decks?: string[] } = {}): Promise
   }
 
   // A raw TCP server, because the real AnkiConnect hand-writes its HTTP: a bare status line, no
-  // Connection header, then it closes the socket.
+  // Connection header, then it closes the socket. `closeAfterMs` holds that close back, so a client that reuses the
+  // socket meets the gap every time; by default the client may or may not see the close first (on Linux it does).
   function reply(text: string): string {
     const bytes = Buffer.byteLength(text)
     return `HTTP/1.1 200 OK\r\ncontent-type: application/json\r\naccess-control-allow-origin: http://localhost\r\ncontent-length: ${bytes}\r\n\r\n${text}`
   }
   const server = createServer((socket) => {
     let raw = ''
+    let answered = false
     socket.setEncoding('utf8')
     socket.on('error', () => {})
     socket.on('data', (chunk: string) => {
+      if (answered) return socket.destroy()
       raw += chunk
       const split = raw.indexOf('\r\n\r\n')
       if (split < 0) return
@@ -291,7 +294,10 @@ export async function startFakeAnki(options: { decks?: string[] } = {}): Promise
       } catch (error) {
         answer = { result: null, error: error instanceof Error ? error.message : String(error) }
       }
-      socket.end(reply(JSON.stringify(answer)))
+      answered = true
+      if (options.closeAfterMs === undefined) return socket.end(reply(JSON.stringify(answer)))
+      socket.write(reply(JSON.stringify(answer)))
+      setTimeout(() => socket.end(), options.closeAfterMs)
     })
   })
   await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve))

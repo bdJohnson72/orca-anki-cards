@@ -35,7 +35,9 @@ declare module 'node:net' {
     setEncoding(enc: string): void
     on(event: 'data', cb: (chunk: string) => void): void
     on(event: 'error', cb: (e: Error) => void): void
-    end(data: string): void
+    write(data: string): void
+    end(data?: string): void
+    destroy(): void
   }
   export function createServer(handler: (socket: Socket) => void): {
     listen(port: number, host: string, cb: () => void): void

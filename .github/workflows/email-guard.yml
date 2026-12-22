@@ -1,0 +1,27 @@
+# No private email address in a commit, tag, message or file. The same three files are in every public repo of this owner:
+# this one, .github/email-guard.py and .github/email-guard-test.sh. Before a push, the same script runs as a git hook:
+# python3 .github/email-guard.py --install
+name: Email guard
+
+on:
+  push:            # every branch and every tag
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  emails:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0   # the whole history
+          persist-credentials: false
+      - name: Fetch the tags as they are on GitHub (checkout may leave a pushed tag without its tagger)
+        run: git fetch --quiet --force origin '+refs/tags/*:refs/tags/*'
+      - name: The guard refuses planted addresses
+        run: .github/email-guard-test.sh
+      - name: No private address in this repo
+        run: python3 .github/email-guard.py

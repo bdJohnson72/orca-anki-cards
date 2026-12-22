@@ -68,7 +68,7 @@ test('client against the quirky fake: ten calls in a row work (no socket reuse)'
 })
 
 test('control: a client that pools sockets fails against the same fake', async () => {
-  const fake = await startFakeAnki()
+  const fake = await startFakeAnki({ closeAfterMs: 50 })
   const agent = new Agent({ keepAlive: true, maxSockets: 1 })
   const pooled: Post = (url, body) =>
     new Promise((resolve, reject) => {
@@ -93,6 +93,7 @@ test('control: a client that pools sockets fails against the same fake', async (
       }
     }
     assert.ok(failures > 0, 'expected the pooled client to hit a dead socket at least once')
+    assert.equal(await createClient(fake.url).call('version'), 6)   // the plugin's own client is fine against it
   } finally {
     agent.destroy()
     await fake.close()

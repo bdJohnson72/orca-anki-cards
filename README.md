@@ -115,6 +115,15 @@ ANKI_SCAN=1 orca plugin test .      # also a read-only scan of every note in Ank
 npx tsc -p .                        # type check
 ```
 
+CI runs `tools/ci.sh` (validate, type check, test, check) on every push and pull request, on Linux, with Orca unpacked from its own release. A test that skips fails it. A runner has no Anki, so CI covers the worker only against the fake AnkiConnect: the `ANKI_REAL=1` and `ANKI_SCAN=1` tests, the panel on screen and macOS are checked by hand.
+
+`.github/email-guard.py` keeps private email addresses out of commits, tags, messages and files. CI runs it on every push, pull request and tag, and it is also a pre-push hook, because CI sees a leak only once it is public. Git does not clone hooks, so in a fresh clone run this once (and again when the script changes):
+
+```sh
+python3 .github/email-guard.py --install
+git config user.email '<id>+<login>@users.noreply.github.com'   # yours is at github.com/settings/emails
+```
+
 `src/no-personal-strings.test.ts` fails on a project folder, an agent title or a home path in any shipped file (add your own words to an untracked `src/personal-words.local.txt`; the plugin's own repository URL is allowed). Each test group has a "control": the same assertion run against a deliberately wrong implementation must fail (a plain `findCards` order, a script-tag-only sanitizer, a key map that ignores the phase, a pooled-socket client, no-limit counts).
 
 The real round trip (`src/real-anki.test.ts`, opt-in) creates a throwaway deck `OrcaReviewTest` with six notes (Basic, HTML with a script tag, Cloze, an image, a sound, plain), reviews it through the worker with every rating, undoes one answer, then deletes the notes, deck and media. A guard proxy between the worker and Anki refuses any write that is not `answerCards` or `guiUndo` on a test card, and the test compares `deckNames` and `getDeckStats` of every other deck before and after. A second real test adds two notes with every math style to the same deck, reads them back through the worker (`review.next` answers nothing), then deletes the notes. It leaves the throwaway cards' review log rows behind (Anki keeps revlog rows of deleted cards), so "cards reviewed today" counts them.
